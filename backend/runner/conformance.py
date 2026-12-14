@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -62,6 +63,9 @@ def main() -> int:
     for r in results:
         if not r["ok"]:
             print(f"DIVERGE {r['id']}: esperado {r['expect']}, motor {r['fired']} ({r['status']}) {r['errors'][:1]}")
+            if os.environ.get("GITHUB_ACTIONS"):  # aparece como anotação do job
+                detail = " ".join(str(r["errors"][:1]).split())[:300]
+                print(f"::error title=conformance {r['id']}::expected {r['expect']}, engine fired {r['fired']} ({r['status']}) {detail}")
     passed = sum(r["ok"] for r in results)
     print(f"{passed}/{len(results)} casos conforme o esperado")
     if not args.only:

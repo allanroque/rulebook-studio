@@ -66,7 +66,10 @@ jobs:
       - name: Compiled cases are committed
         run: git diff --exit-code tests/conformance/compiled.json
       - run: pip install -r backend/requirements.txt
-      - run: python -m runner.conformance --jobs 4
+      - name: Pull the engine image
+        run: podman pull "$(python -c "import json;print(json.load(open('capabilities/engine-profiles.json'))[0]['image'])")"
+      # Two at a time: several cases depend on wall-clock windows of one or two seconds.
+      - run: python -m runner.conformance --jobs 2
         working-directory: backend
       - uses: actions/upload-artifact@v4
         if: always()
