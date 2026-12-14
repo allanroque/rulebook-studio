@@ -16,7 +16,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: studio
-          image: image-registry.openshift-image-registry.svc:5000/eda-rulebook-studio/eda-rulebook-studio:0.2.0
+          image: image-registry.openshift-image-registry.svc:5000/eda-rulebook-studio/eda-rulebook-studio:0.3.0
           imagePullPolicy: Always
           ports:
             - {containerPort: 8080, name: http}
