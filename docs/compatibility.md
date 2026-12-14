@@ -1,17 +1,22 @@
 # Compatibilidade e achados no motor
 
-Tudo aqui foi executado, não deduzido. Perfis testados em 08/12/2026:
+Tudo aqui foi executado, não deduzido.
 
-| Item | `upstream-1.4.0.dev81` | `aap-2.7-de-supported` |
-|---|---|---|
-| ansible-rulebook | 1.4.0.dev81+g2dc3af116 (upstream `main`, imagem de 07/12/2026) | 1.3.0.dev1 |
-| Imagem | `quay.io/ansible/ansible-rulebook@sha256:608ec384…c0229` | `registry.redhat.io/ansible-automation-platform-27/de-supported-rhel9@sha256:5319d5cf…c5191` (criada em 13/11/2026) |
-| Drools_jpy / Java | 0.4.1 / 17 | 0.4.1 / 17 |
-| ansible-core / ansible.eda | 2.20.7 / 2.13.0 | 2.16.20 / 2.13.0 |
-| Resultado da matriz | 148/148 | 148/148 |
-| Evidência | `tests/conformance/evidence/upstream-1.4.0.dev81.json` | `tests/conformance/evidence/aap-2.7-de-supported.json` |
+| Item | `upstream-1.3.2` (padrão) | `aap-2.7-de-supported` | `upstream-1.4.0.dev81` (histórico) |
+|---|---|---|---|
+| ansible-rulebook | 1.3.2 (release) | 1.3.0.dev1 | 1.4.0.dev81+g2dc3af116 (`main` de 07/12/2026) |
+| Imagem | `quay.io/ansible/ansible-rulebook@sha256:59409081…2f5c` (tag `v1.3.2`) | `registry.redhat.io/ansible-automation-platform-27/de-supported-rhel9@sha256:9c234c4d…c0e9` (criada em 13/11/2026) | digest removido do quay.io |
+| Drools_jpy / Java | 0.4.1 / 17 | 0.4.1 / 17 | 0.4.1 / 17 |
+| ansible-core / ansible.eda | 2.16.14 / 2.13.0 | 2.16.20 / 2.13.0 | 2.20.7 / 2.13.0 |
+| Executado em | 14/12/2026 | 14/12/2026 | 08/12/2026 |
+| Resultado da matriz | 148/148 | 148/148 | 148/148 |
 
-Os dois perfis deram o mesmo resultado em todos os casos, inclusive nos dois em que o
+O perfil `upstream-1.4.0.dev81` vinha da tag móvel `main`; o quay.io removeu aquele
+digest e ele não pode mais ser baixado. A evidência fica guardada como registro, mas o
+perfil saiu de `capabilities/engine-profiles.json`. Lição: fixar perfis em tags de
+release, pelo digest da lista multi-arquitetura.
+
+Os três perfis deram o mesmo resultado em todos os casos, inclusive nos dois em que o
 motor recusa a expressão (`*` e lista vazia). O teste do `match_multiple_rules`
 (`backend/tests/test_engine.py`) também foi repetido no DE, com o mesmo comportamento.
 
@@ -28,7 +33,7 @@ rodar `make conformance PROFILE=<id>`.
 
 ## Diferenças em relação à especificação inicial
 
-Valem para os dois perfis.
+Valem para os três perfis.
 
 | # | O que a especificação supunha | O que o motor fez | Como o Studio trata |
 |---|---|---|---|

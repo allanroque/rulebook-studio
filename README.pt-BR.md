@@ -22,7 +22,7 @@ ele vira condição, o YAML aparece na hora e o teste roda no motor de verdade.
 | YAML | Gerado por serializer a partir de uma IR tipada; validação estrutural com erros e avisos; exporta `.yml` e fixtures |
 | Quick Preview | Avaliação aproximada no navegador; responde `? MOTOR` quando não tem certeza |
 | Engine Test | Roda o rulebook no `ansible-rulebook` real, em ambiente isolado e sem rede, com replay dos eventos e ações externas removidas |
-| Conformidade | 148 casos executados no motor upstream 1.4.0.dev81 e no `de-supported` do AAP 2.7 (1.3.0.dev1), com o mesmo resultado; a evidência fica em `tests/conformance/evidence/` |
+| Conformidade | 148 casos executados no motor upstream 1.3.2 e no `de-supported` do AAP 2.7 (1.3.0.dev1), com o mesmo resultado; a evidência fica em `tests/conformance/evidence/` |
 
 O que ainda não existe: importar YAML de volta para o editor, webhook de captura,
 integração com AAP e Git, RBAC, persistência no servidor. O roteiro completo está na

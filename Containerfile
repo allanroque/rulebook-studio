@@ -7,18 +7,21 @@ RUN npm ci --no-audit --no-fund
 COPY --chown=1001:0 frontend/ ./
 RUN npx vite build
 
-# Mesmo digest do perfil em capabilities/engine-profiles.json
-FROM quay.io/ansible/ansible-rulebook@sha256:608ec384a471bfb9e7b6389bbddf31822cbe7367f052411a960b3c5bb3ac0229
+# Same digest as the first profile in capabilities/engine-profiles.json (release v1.3.2)
+FROM quay.io/ansible/ansible-rulebook@sha256:5940908110db3d1e9592a2add1d3829e27832dcd45221348f47ab43346d92f5c
 USER 0
 COPY backend/requirements.txt /tmp/requirements.txt
-RUN python3.12 -m pip install --no-cache-dir -r /tmp/requirements.txt && rm /tmp/requirements.txt
+RUN python3.12 -m pip install --no-cache-dir --prefix /usr/local -r /tmp/requirements.txt && rm /tmp/requirements.txt
 COPY backend/app /opt/studio/backend/app
 COPY backend/runner /opt/studio/backend/runner
 COPY capabilities /opt/studio/capabilities
 COPY --from=ui /opt/app-root/src/dist /opt/studio/frontend/dist
 ENV STUDIO_RUNNER=local \
     STUDIO_STATIC_DIR=/opt/studio/frontend/dist \
-    HOME=/tmp \
+    HOME=/app \
+    PYTHONUSERBASE=/app/.local \
+    ANSIBLE_LOCAL_TEMP=/tmp/.ansible/tmp \
+    ANSIBLE_GALAXY_CACHE_DIR=/tmp/.ansible/galaxy_cache \
     PYTHONDONTWRITEBYTECODE=1
 USER 1001
 WORKDIR /opt/studio/backend

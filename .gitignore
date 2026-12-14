@@ -5,3 +5,16 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .DS_Store
+
+# segredos e configuração local: nunca versionar
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*kubeconfig*
+.claude/
+.idea/
+.vscode/
+*.log
+coverage/

@@ -210,7 +210,8 @@ def _command(mode: str, workdir: Path, image: str, name: str) -> List[str]:
     return [
         "podman", "run", "--rm", "--name", name, "--network", "none", "--read-only", "--tmpfs", "/tmp",
         "--cap-drop", "all", "--security-opt", "no-new-privileges", "--memory", "1g", "--pids-limit", "512",
-        "-e", "HOME=/tmp", "-e", "ANSIBLE_HOME=/tmp/.ansible", "-v", mount, image,
+        "-e", "ANSIBLE_LOCAL_TEMP=/tmp/.ansible/tmp", "-e", "ANSIBLE_GALAXY_CACHE_DIR=/tmp/.ansible/galaxy_cache",
+        "-v", mount, image,
     ] + [part.format(w="/w") for part in engine]
 
 
@@ -258,9 +259,11 @@ def run_test(
         shutil.copytree(SOURCES_DIR, workdir / "sources")
         os.chmod(workdir, 0o755)
 
-        env = dict(os.environ, HOME=str(workdir / "home")) if mode == "local" else None
+        # HOME e ANSIBLE_HOME ficam como estão: há imagens com o motor e as collections no home.
+        env = None
         if mode == "local":
-            (workdir / "home").mkdir()
+            scratch = str(workdir / ".ansible")
+            env = dict(os.environ, ANSIBLE_LOCAL_TEMP=scratch + "/tmp", ANSIBLE_GALAXY_CACHE_DIR=scratch + "/galaxy_cache")
         proc = subprocess.Popen(  # sem shell, argumentos controlados
             _command(mode, workdir, image, name),
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env, start_new_session=True,

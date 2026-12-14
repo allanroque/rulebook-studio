@@ -1,14 +1,14 @@
 [
   {
-    "id": "upstream-1.4.0.dev81",
-    "label": "ansible-rulebook 1.4.0.dev81 (upstream main, 07/12/2026)",
-    "image": "quay.io/ansible/ansible-rulebook@sha256:608ec384a471bfb9e7b6389bbddf31822cbe7367f052411a960b3c5bb3ac0229",
-    "notes": "Drools_jpy 0.4.1, Java 17, ansible-core 2.20.7, ansible.eda 2.13.0. Imagem fixada por digest."
+    "id": "upstream-1.3.2",
+    "label": "ansible-rulebook 1.3.2 (upstream release)",
+    "image": "quay.io/ansible/ansible-rulebook@sha256:5940908110db3d1e9592a2add1d3829e27832dcd45221348f47ab43346d92f5c",
+    "notes": "Tag v1.3.2, multi-arch (amd64/arm64), pinned by digest. Drools_jpy 0.4.1, Java 17, ansible-core 2.16.14, ansible.eda 2.13.0."
   },
   {
     "id": "aap-2.7-de-supported",
-    "label": "AAP 2.7 de-supported-rhel9 (imagem de 13/11/2026)",
-    "image": "registry.redhat.io/ansible-automation-platform-27/de-supported-rhel9@sha256:5319d5cf93516c4993c20886f192f1ec18589952bc65ee8eafe24eed25bc5191",
-    "notes": "Drools_jpy 0.4.1, Java 17, ansible-core 2.16.20, ansible.eda 2.13.0. Exige login em registry.redhat.io."
+    "label": "AAP 2.7 de-supported-rhel9 (image of 2026-11-13)",
+    "image": "registry.redhat.io/ansible-automation-platform-27/de-supported-rhel9@sha256:9c234c4da82f8d54e7f0a28b3bf0f61b9b2f76f17b4f205ed2adbdee3c4dc0e9",
+    "notes": "Multi-arch digest. ansible-rulebook 1.3.0.dev1, Drools_jpy 0.4.1, Java 17, ansible-core 2.16.20, ansible.eda 2.13.0. Requires a registry.redhat.io login."
   }
 ]

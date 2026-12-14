@@ -12,7 +12,7 @@ import { validateRuleset } from './validate.ts';
 interface Evidence {
   results: { id: string; fired: number; ok: boolean; condition: unknown }[];
 }
-const PROFILES = ['upstream-1.4.0.dev81', 'aap-2.7-de-supported'];
+const PROFILES = ['upstream-1.3.2', 'aap-2.7-de-supported', 'upstream-1.4.0.dev81'];
 const load = (p: string) => JSON.parse(readFileSync(new URL(`../../../tests/conformance/evidence/${p}.json`, import.meta.url), 'utf8')) as Evidence;
 
 describe('paths', () => {

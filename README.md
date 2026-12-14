@@ -39,8 +39,8 @@ Some results differ from what one might expect (details in
   `match_multiple_rules: true` for one event to feed several rules.
 - Strings have no quote escaping, and an empty list literal is a syntax error.
 
-Tested profiles: upstream `ansible-rulebook` 1.4.0.dev81 and the AAP 2.7
-`de-supported` image (`ansible-rulebook` 1.3.0.dev1), with identical results. The
+Tested profiles: upstream `ansible-rulebook` 1.3.2 and the AAP 2.7 `de-supported`
+image (`ansible-rulebook` 1.3.0.dev1), with identical results. The
 Decision Environment ran in a local container, not as an activation inside EDA Controller.
 
 ## Run locally
