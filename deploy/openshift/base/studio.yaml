@@ -1,0 +1,76 @@
+# EDA Rulebook Studio on OpenShift:
+#   oc apply -n eda-rulebook-studio -k deploy/openshift/base
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eda-rulebook-studio
+  labels: {app: eda-rulebook-studio}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: eda-rulebook-studio}
+  template:
+    metadata:
+      labels: {app: eda-rulebook-studio}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: studio
+          image: image-registry.openshift-image-registry.svc:5000/eda-rulebook-studio/eda-rulebook-studio:0.2.0
+          imagePullPolicy: Always
+          ports:
+            - {containerPort: 8080, name: http}
+          env:
+            - {name: STUDIO_MAX_PARALLEL_RUNS, value: "2"}
+          readinessProbe:
+            httpGet: {path: /api/engine-profiles, port: http}
+            initialDelaySeconds: 3
+          livenessProbe:
+            httpGet: {path: /api/engine-profiles, port: http}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "2", memory: 2Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities: {drop: [ALL]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 512Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eda-rulebook-studio
+  labels: {app: eda-rulebook-studio}
+spec:
+  selector: {app: eda-rulebook-studio}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: eda-rulebook-studio
+  labels: {app: eda-rulebook-studio}
+spec:
+  to: {kind: Service, name: eda-rulebook-studio}
+  port: {targetPort: http}
+  tls: {termination: edge, insecureEdgeTerminationPolicy: Redirect}
+---
+# The pod that runs test rulebooks talks to nothing: no AAP, no internet.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: eda-rulebook-studio-sem-egress
+spec:
+  podSelector:
+    matchLabels: {app: eda-rulebook-studio}
+  policyTypes: [Egress]
+  egress: []

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "upstream-1.4.0.dev81",
+    "label": "ansible-rulebook 1.4.0.dev81 (upstream main, 07/12/2026)",
+    "image": "quay.io/ansible/ansible-rulebook@sha256:608ec384a471bfb9e7b6389bbddf31822cbe7367f052411a960b3c5bb3ac0229",
+    "notes": "Drools_jpy 0.4.1, Java 17, ansible-core 2.20.7, ansible.eda 2.13.0. Imagem fixada por digest."
+  },
+  {
+    "id": "aap-2.7-de-supported",
+    "label": "AAP 2.7 de-supported-rhel9 (imagem de 13/11/2026)",
+    "image": "registry.redhat.io/ansible-automation-platform-27/de-supported-rhel9@sha256:5319d5cf93516c4993c20886f192f1ec18589952bc65ee8eafe24eed25bc5191",
+    "notes": "Drools_jpy 0.4.1, Java 17, ansible-core 2.16.20, ansible.eda 2.13.0. Exige login em registry.redhat.io."
+  }
+]

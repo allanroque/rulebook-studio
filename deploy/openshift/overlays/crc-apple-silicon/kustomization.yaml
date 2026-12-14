@@ -1,0 +1,12 @@
+# OpenShift Local (CRC) on Apple Silicon only: the arm64 image's OpenSSL dies with
+# SIGILL on that node unless the CPU capability mask is set. Not needed elsewhere.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - target: {kind: Deployment, name: eda-rulebook-studio}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: OPENSSL_armcap, value: "0x87D"}
